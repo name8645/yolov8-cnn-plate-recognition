@@ -1,0 +1,254 @@
+[
+  {
+    "file": "ccpd_000.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.27
+  },
+  {
+    "file": "ccpd_001.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.36
+  },
+  {
+    "file": "ccpd_002.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.26
+  },
+  {
+    "file": "ccpd_003.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.22
+  },
+  {
+    "file": "ccpd_004.jpg",
+    "status": "ok",
+    "plate": "甘皖",
+    "chars": [
+      0,
+      1
+    ],
+    "sec": 0.52
+  },
+  {
+    "file": "ccpd_005.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.2
+  },
+  {
+    "file": "ccpd_006.jpg",
+    "status": "ok",
+    "plate": "9鲁B6Z",
+    "chars": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sec": 0.33
+  },
+  {
+    "file": "ccpd_007.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.2
+  },
+  {
+    "file": "ccpd_008.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.34
+  },
+  {
+    "file": "ccpd_009.jpg",
+    "status": "ok",
+    "plate": "宁",
+    "chars": [
+      0
+    ],
+    "sec": 0.3
+  },
+  {
+    "file": "ccpd_010.jpg",
+    "status": "ok",
+    "plate": "豫琼",
+    "chars": [
+      0,
+      1
+    ],
+    "sec": 0.29
+  },
+  {
+    "file": "ccpd_011.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.22
+  },
+  {
+    "file": "ccpd_012.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.37
+  },
+  {
+    "file": "ccpd_013.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.22
+  },
+  {
+    "file": "ccpd_014.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.23
+  },
+  {
+    "file": "ccpd_015.jpg",
+    "status": "ok",
+    "plate": "A",
+    "chars": [
+      0
+    ],
+    "sec": 0.36
+  },
+  {
+    "file": "ccpd_016.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.36
+  },
+  {
+    "file": "ccpd_017.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.2
+  },
+  {
+    "file": "ccpd_018.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.29
+  },
+  {
+    "file": "ccpd_019.jpg",
+    "status": "ok",
+    "plate": "AZ2",
+    "chars": [
+      0,
+      1,
+      2
+    ],
+    "sec": 0.43
+  },
+  {
+    "file": "ccpd_020.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.23
+  },
+  {
+    "file": "ccpd_021.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.38
+  },
+  {
+    "file": "ccpd_022.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.3
+  },
+  {
+    "file": "ccpd_023.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.21
+  },
+  {
+    "file": "ccpd_026.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.49
+  },
+  {
+    "file": "green_bigPlate.png",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.03
+  },
+  {
+    "file": "green_plate2.jpg",
+    "status": "error: 未分割出字符",
+    "plate": "",
+    "chars": [],
+    "sec": 0.24
+  },
+  {
+    "file": "green_plate3.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.3
+  },
+  {
+    "file": "sample_00_吉B2UCG挂.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.04
+  },
+  {
+    "file": "sample_01_晋BBAHUD.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.03
+  },
+  {
+    "file": "sample_02_晋BBCRB5.jpg",
+    "status": "ok",
+    "plate": "1辽辽C京辽5",
+    "chars": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sec": 0.22
+  },
+  {
+    "file": "sample_04_鄂EBQGQQT.jpg",
+    "status": "error: 车牌定位失败",
+    "plate": "",
+    "chars": 0,
+    "sec": 0.03
+  }
+]

@@ -1,0 +1,201 @@
+[
+  {
+    "file": "ccpd_000.jpg",
+    "size": 82528,
+    "source": "sample/blur/blur0.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_001.jpg",
+    "size": 68463,
+    "source": "sample/blur/blur1.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_002.jpg",
+    "size": 62709,
+    "source": "sample/blur/blur2.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_003.jpg",
+    "size": 73079,
+    "source": "sample/blur/blur3.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_004.jpg",
+    "size": 82268,
+    "source": "sample/blur/blur4.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_005.jpg",
+    "size": 69684,
+    "source": "sample/blur/blur5.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_006.jpg",
+    "size": 126364,
+    "source": "sample/challenge/cha0.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_007.jpg",
+    "size": 97741,
+    "source": "sample/challenge/cha1.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_008.jpg",
+    "size": 60398,
+    "source": "sample/challenge/cha2.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_009.jpg",
+    "size": 71438,
+    "source": "sample/challenge/cha3.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_010.jpg",
+    "size": 119444,
+    "source": "sample/challenge/cha4.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_011.jpg",
+    "size": 61308,
+    "source": "sample/challenge/cha5.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_012.jpg",
+    "size": 54041,
+    "source": "sample/db/db0.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_013.jpg",
+    "size": 73816,
+    "source": "sample/db/db1.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_014.jpg",
+    "size": 99484,
+    "source": "sample/db/db2.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_015.jpg",
+    "size": 98044,
+    "source": "sample/db/db3.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_016.jpg",
+    "size": 54791,
+    "source": "sample/db/db4.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_017.jpg",
+    "size": 89949,
+    "source": "sample/db/db5.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_018.jpg",
+    "size": 173587,
+    "source": "sample/fn/fn0.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_019.jpg",
+    "size": 46169,
+    "source": "sample/fn/fn1.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_020.jpg",
+    "size": 105515,
+    "source": "sample/fn/fn2.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_021.jpg",
+    "size": 43262,
+    "source": "sample/fn/fn3.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_022.jpg",
+    "size": 95697,
+    "source": "sample/fn/fn4.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_023.jpg",
+    "size": 61373,
+    "source": "sample/fn/fn5.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "ccpd_026.jpg",
+    "size": 71817,
+    "source": "sample/np/np2.jpg",
+    "repo": "xiezhihua001/CCPD",
+    "bbox_src": ""
+  },
+  {
+    "file": "sample_00_吉B2UCG挂.jpg",
+    "size": 13998,
+    "source": "samples/吉B2UCG挂.jpg",
+    "repo": "huangxinping/chinese_license_plates"
+  },
+  {
+    "file": "sample_01_晋BBAHUD.jpg",
+    "size": 13216,
+    "source": "samples/晋BBAHUD.jpg",
+    "repo": "huangxinping/chinese_license_plates"
+  },
+  {
+    "file": "sample_02_晋BBCRB5.jpg",
+    "size": 11300,
+    "source": "samples/晋BBCRB5.jpg",
+    "repo": "huangxinping/chinese_license_plates"
+  },
+  {
+    "file": "sample_04_鄂EBQGQQT.jpg",
+    "size": 7158,
+    "source": "samples/鄂EBQGQQT.jpg",
+    "repo": "huangxinping/chinese_license_plates"
+  }
+]

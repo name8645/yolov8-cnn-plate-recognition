@@ -1,0 +1,197 @@
+[
+  {
+    "file": "blue/ccpd_001.png",
+    "color": "blue",
+    "box": [
+      174,
+      482,
+      461,
+      549
+    ],
+    "source": "sample/blur/blur1.jpg",
+    "size": [
+      720,
+      1160
+    ]
+  },
+  {
+    "file": "blue/ccpd_004.png",
+    "color": "blue",
+    "box": [
+      216,
+      528,
+      472,
+      606
+    ],
+    "source": "sample/blur/blur4.jpg",
+    "size": [
+      720,
+      1160
+    ]
+  },
+  {
+    "file": "blue/ccpd_006.png",
+    "color": "blue",
+    "box": [
+      263,
+      463,
+      517,
+      521
+    ],
+    "source": "sample/challenge/cha0.jpg",
+    "size": [
+      720,
+      1160
+    ]
+  },
+  {
+    "file": "blue/ccpd_009.png",
+    "color": "blue",
+    "box": [
+      284,
+      499,
+      495,
+      564
+    ],
+    "source": "sample/challenge/cha3.jpg",
+    "size": [
+      720,
+      1160
+    ]
+  },
+  {
+    "file": "blue/ccpd_015.png",
+    "color": "blue",
+    "box": [
+      203,
+      469,
+      537,
+      572
+    ],
+    "source": "sample/db/db3.jpg",
+    "size": [
+      720,
+      1160
+    ]
+  },
+  {
+    "file": "blue/ccpd_019.png",
+    "color": "blue",
+    "box": [
+      261,
+      434,
+      375,
+      459
+    ],
+    "source": "sample/fn/fn1.jpg",
+    "size": [
+      720,
+      1160
+    ]
+  },
+  {
+    "file": "green/green_bigPlate_p.png",
+    "color": "green",
+    "box": [
+      0,
+      22,
+      313,
+      126
+    ],
+    "source": "开源仓库 green_bigPlate.png（人工框选）",
+    "size": [
+      281,
+      231
+    ]
+  },
+  {
+    "file": "green/green_plate2_p.png",
+    "color": "green",
+    "box": [
+      452,
+      395,
+      557,
+      425
+    ],
+    "source": "开源仓库 green_plate2.jpg（人工框选）",
+    "size": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "green/green_plate3_p.png",
+    "color": "green",
+    "box": [
+      95,
+      310,
+      492,
+      585
+    ],
+    "source": "开源仓库 green_plate3.jpg（人工框选）",
+    "size": [
+      1200,
+      800
+    ]
+  },
+  {
+    "file": "yellow/sample_00_吉B2UCG挂.png",
+    "color": "yellow",
+    "box": [
+      0,
+      0,
+      440,
+      220
+    ],
+    "source": "合成黄牌样板",
+    "size": [
+      440,
+      220
+    ]
+  },
+  {
+    "file": "yellow/sample_01_晋BBAHUD.png",
+    "color": "yellow",
+    "box": [
+      0,
+      0,
+      440,
+      220
+    ],
+    "source": "合成黄牌样板",
+    "size": [
+      440,
+      220
+    ]
+  },
+  {
+    "file": "blue/sample_02_晋BBCRB5.png",
+    "color": "blue",
+    "box": [
+      0,
+      0,
+      440,
+      140
+    ],
+    "source": "合成蓝牌样板",
+    "size": [
+      440,
+      140
+    ]
+  },
+  {
+    "file": "green/sample_04_鄂EBQGQQT.png",
+    "color": "green",
+    "box": [
+      0,
+      0,
+      480,
+      140
+    ],
+    "source": "合成绿牌样板",
+    "size": [
+      480,
+      140
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+# 核心依赖（识别、底色分类、字符识别、评估）
+torch
+torchvision
+opencv-python
+numpy
+pillow
+
+# 车牌检测（YOLO）。不装也能跑：检测会自动退化为 HSV 颜色掩码提案
+ultralytics
+
+# 仅 legacy/ 下的旧脚本与调试绘图需要
+matplotlib

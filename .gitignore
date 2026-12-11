@@ -1,0 +1,38 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 训练产物（可重建，不入库）----
+runs/
+*.log
+*.cache
+
+# ---- 备份（体积大，按需保留）----
+backups/
+
+# ---- 合成检测数据集（默认落在仓库外，纯 ASCII 路径）----
+platesys_detect_synth/
+
+# ---- 编辑器 ----
+.idea/
+.vscode/
+.DS_Store
+
+# ---- 本机训练的模型权重（不入库，需自行训练或另行获取）----
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.pkl
+*.h5
+*.weights
+*.tflite
+
+# ---- 内部记录 ----
+.workbuddy/
+
+# 说明：data/ 里的 16222 张字符图与 300 张整牌图是训练的唯一来源，需要入库；
+# 模型权重不随仓库分发。
