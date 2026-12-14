@@ -1,0 +1,15 @@
+# Streamlit 前端服务的附加依赖
+# 基础依赖（torch / opencv / ultralytics ...）在 requirements.txt 里，这里直接引用。
+#
+#   pip install -r requirements-streamlit.txt
+#
+# 已有环境只缺前端时，可以只装这两项：
+#   pip install streamlit pandas
+
+-r requirements.txt
+
+# 前端框架（>=1.45：页面用到的 width='stretch' 参数自该版本起提供）
+streamlit>=1.45
+
+# 批量识别页的结果表与 CSV 导出（Streamlit 自身也依赖 pandas，此处显式锁定）
+pandas>=1.5

@@ -1,0 +1,19 @@
+# Streamlit 前端服务配置
+# 文档：https://docs.streamlit.io/develop/concepts/configuration
+
+[server]
+# 默认端口；命令行 --server.port 可覆盖
+port = 8501
+# false = 启动后自动打开浏览器；服务端/无桌面环境可传 --server.headless true
+headless = false
+
+[browser]
+# 不上报使用统计
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#1f4e79"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f6f7"
+textColor = "#1a1a1a"

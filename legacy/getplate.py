@@ -14,7 +14,7 @@ DATA_DIR = os.path.join(os.path.dirname(BASE_DIR), 'data')
 
 
 # ★ 修复：OpenCV 的 imread/imwrite 在 Windows 上不支持含中文的路径。
-#   本仓库路径本身就带中文（车牌识别CarPlateRecognizition-main），一旦传入绝对路径，
+#   本仓库路径本身就带中文（车牌识别CarPlateRecognizition-streamlit），一旦传入绝对路径，
 #   imread 会静默返回 None、imwrite 会静默不写文件（不抛异常，最难排查）。
 #   下面两个函数用 numpy 读写字节 + imdecode/imencode 绕过，行为与原 API 一致。
 def imread_unicode(path, flags=cv2.IMREAD_COLOR):

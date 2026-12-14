@@ -33,6 +33,7 @@ platesys_detect_synth/
 
 # ---- 内部记录 ----
 .workbuddy/
+*.miora
 
 # 说明：data/ 里的 16222 张字符图与 300 张整牌图是训练的唯一来源，需要入库；
 # 模型权重不随仓库分发。

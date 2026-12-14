@@ -35,7 +35,7 @@ DEMO_DIR = os.path.join(DATA, 'demo')                # 演示图
 MANIFESTS = os.path.join(DATA, 'manifests')
 
 # 检测合成数据集：**必须放在纯 ASCII 路径**。
-# 仓库路径本身含中文（车牌识别CarPlateRecognizition-main），ultralytics 内部用
+# 仓库路径本身含中文（车牌识别CarPlateRecognizition-streamlit），ultralytics 内部用
 # cv2.imread 读图，遇到中文路径会静默返回 None，训练直接崩在 0 张图。
 # 所以默认放到仓库的兄弟目录，而不是仓库里面。
 DETECT_DATA = _env('PLATESYS_DET_DATA',

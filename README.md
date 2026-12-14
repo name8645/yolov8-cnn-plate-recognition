@@ -4,19 +4,24 @@
 
 蓝牌、绿牌、黄牌原本是三套独立代码，现已整合为**一套目录、一份配置、一个命令行入口**（`platesys` 2.0.0）。旧实现保留在 `legacy/` 仅作对照，不再作为运行入口。
 
+本仓库在完整算法实现之上加了一层 **Streamlit Web 前端**，核心算法一行未改，全部复用 `platesys`。
+
 | | 改前（legacy 三套代码） | 现在 |
 |---|---|---|
 | 真实场景图能定位到车牌 | 7 / 32 | **30 / 30** |
 | 输出完整车牌号 | **0 / 32** | 有真值的 **5 / 5 全对** |
 | 字符位数符合率（200 张抽样） | 0.670 | **0.990** |
 | 检测 IoU（6 张精确标注） | 0.489 | **0.835**，6/6 命中 |
-| 代码入口 | 3 套脚本各算各的路径 | `cli.py` 一套 |
+| 代码入口 | 3 套脚本各算各的路径 | `cli.py` 一套 + Web 前端 |
+
+![前端首页](docs/screenshots/01_home.png)
 
 ---
 
 ## 目录
 
 - [快速开始](#快速开始)
+- [Web 前端](#web-前端)
 - [目录结构](#目录结构)
 - [算法流程](#算法流程)
 - [模型与训练](#模型与训练)
@@ -31,13 +36,35 @@
 
 ### 环境
 
-Python 3.10+，依赖见 `requirements.txt`。
+Python 3.10+，依赖见 `requirements.txt`；要用 Web 前端则装 `requirements-streamlit.txt`。
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt              # 只要命令行 / 训练 / 评估
+pip install -r requirements-streamlit.txt    # 额外装 Web 前端（streamlit + pandas）
 ```
 
 `torch` `torchvision` `opencv-python` `numpy` `pillow` 是核心；`ultralytics` 只用于 YOLO 检测，**不装也能跑**——检测会自动退化为纯 HSV 颜色掩码提案，只是精度下降。有 NVIDIA 显卡时自动用 CUDA，无需配置。
+
+`requirements-streamlit.txt` 已通过 `-r requirements.txt` 引入原有全部依赖，只追加 `streamlit>=1.45` 和 `pandas>=1.5`。环境里已有基础依赖时，`pip install streamlit pandas` 即可。
+
+### 启动 Web 前端（推荐）
+
+PyCharm 终端切到**本项目根目录**，执行：
+
+```bash
+python run_app.py
+```
+
+浏览器自动打开 `http://localhost:8501`。首次进入识别页会加载三个权重，约 1 秒。
+
+| 命令 | 作用 |
+|---|---|
+| `python run_app.py` | 默认端口 8501，自动弹浏览器 |
+| `python run_app.py --server.port 8600` | 换端口 |
+| `python run_app.py --server.headless true` | 不弹浏览器（服务器 / 远程环境） |
+| `python run_app.py --server.address 0.0.0.0` | 允许局域网其他设备访问 |
+
+等价写法 `streamlit run app/main.py`，但必须在项目根目录执行。`run_app.py` 会自动 `chdir` 到根目录并透传全部参数，缺依赖时给出明确提示，所以优先用它。
 
 ### 三步验证装好了
 
@@ -47,7 +74,7 @@ python cli.py doctor     # 环境 / 数据 / 权重自检 + 冒烟测试
 
 `doctor` 会打印 torch 与 CUDA 状态、四个数据目录是否存在、三个权重的体积，最后拿 `data/demo/Car.jpg` 跑一遍端到端，预测应为 `苏E05EV8`。
 
-### 识别
+### 命令行识别
 
 ```bash
 python cli.py recognize --image data/demo/Car.jpg          # 单图
@@ -125,11 +152,84 @@ print(r.plate_no, r.color, r.color_conf, r.elapsed_ms)
 
 ---
 
+## Web 前端
+
+前端只是 `PlatePipeline` 的一层壳：调用 `run_bgr` / `run` 和 `Result` 的公开字段，不碰算法实现。
+
+### 单图识别
+
+![单图识别](docs/screenshots/02_single_result.png)
+
+- 三种输入：上传文件、内置示例（demo / scenes / plates_ext 共 40 余张）、手填路径
+- 输出：带定位框和车牌号的标注图、底色与置信度、字符数 / 期望位数、候选来源（YOLO / HSV）、质量分、耗时
+- 中间产物：透视矫正后的牌面、切分出的字符条、逐字灰度格 + 逐字置信度（低于 0.5 标红）
+- 底色概率条、全部告警原文；单条结果导出 JSON / CSV
+
+上图是 `data/demo/Car.jpg` 的实际运行结果：`苏E05EV8`，7/7 位，逐字置信度 0.74~1.00。
+
+### 批量识别
+
+![批量识别](docs/screenshots/03_batch_result.png)
+
+- 三种输入：上传多张、内置目录（scenes / plates_ext / plates_color / demo）、自定义目录
+- 进度条、汇总指标（总数 / 定位成功 / 位数符合 / 平均耗时 / 总耗时）
+- 完整结果表，导出 CSV（带 BOM，Excel 不乱码）和 JSON
+- 下拉任选一张查看详情与标注图
+
+上图是 `data/scenes` 全部 31 张的实跑结果：定位成功 31/31，位数符合 28/31，平均 73 ms/张。
+
+### 系统状态
+
+![系统状态](docs/screenshots/04_system_status.png)
+
+- 依赖版本、解释器路径、CUDA 状态
+- 数据目录与权重文件的存在性与体积
+- 一键冒烟测试：`data/demo/Car.jpg`，真值 `苏E05EV8`
+- 当前生效配置（`platesys/config.py`）
+
+### 侧边栏参数
+
+三个页面共用一套开关：推理设备、启用 YOLO、四角点透视矫正、首位省份位置先验。任一项变化会自动重建管线。
+
+### 前端实现要点
+
+- **路径修正只做一次**。Streamlit 执行 `app/main.py` 时 `sys.path[0]` 是 `app/`，所以 `service.py` 和每个页面开头都把项目根插进 `sys.path`。
+- **管线按参数缓存**（`st.cache_resource`），避免每次 rerun 重新加载三个权重。
+- **上传文件走 bytes 解码**，绕开 OpenCV 在 Windows 上不认中文路径的问题（与 `platesys/io_utils.py` 的做法一致）。
+- **中文车牌号用 PIL 绘制**。`cv2.putText` 画不出省份简称，会输出 `???`；标注文字改用 PIL + 系统中文字体，找不到字体才降级 ASCII。
+- **告警原样透传**。已知局限在界面上都有对应提示，不粉饰。
+
+### 前端常见问题
+
+**启动报 `ModuleNotFoundError: No module named 'streamlit'`**
+装依赖 `pip install -r requirements-streamlit.txt`；或在 PyCharm 里把项目解释器切到已装 streamlit 的环境。
+
+**`streamlit run app/main.py` 报找不到 `app` 包 / `platesys`**
+必须站在项目根目录执行，或直接用 `python run_app.py`。
+
+**YOLO 状态显示 `off(hsv only)`**
+`weights/plate_det.pt` 缺失或 ultralytics 未安装。此时自动退化为 HSV 提案，定位精度下降但仍可运行。
+
+---
+
 ## 目录结构
 
 ```
-车牌识别CarPlateRecognizition-main/
-├── cli.py                 唯一入口（薄包装，实现在 platesys/cli.py）
+车牌识别CarPlateRecognizition-streamlit/
+├── run_app.py              ★ Web 前端启动入口（PyCharm 终端直接跑）
+├── app/                    ★ Web 前端应用包
+│   ├── service.py          推理封装：管线缓存 / 上传解码 / 结果摊平 / 导出
+│   ├── viz.py              可视化：中文车牌号标注框、牌面、字符条、底色概率
+│   ├── sidebar.py          多页共享的侧边栏（推理参数 + 管线状态）
+│   ├── main.py             首页：概览、环境快照、启动方式、已知局限
+│   └── pages/
+│       ├── 1_单图识别.py    上传 / 内置示例 / 本地路径，完整可视化
+│       ├── 2_批量识别.py    多张或整目录，汇总表 + CSV/JSON 导出
+│       └── 3_系统状态.py    依赖、数据、权重自检 + 冒烟测试 + 配置
+├── requirements-streamlit.txt  ★ 前端依赖（引用 requirements.txt）
+├── .streamlit/config.toml      ★ 端口与主题
+├── docs/screenshots/           ★ 本文档使用的实际运行截图
+├── cli.py                 唯一命令行入口（薄包装，实现在 platesys/cli.py）
 ├── platesys/              唯一核心包，全部逻辑在这里
 │   ├── config.py          唯一配置源：路径、超参、底色语义、阈值
 │   ├── models.py          PlateColorNet（底色 CNN）、ModernCharNet（字符 CNN）
@@ -325,11 +425,14 @@ print(r.plate_no, r.color, r.color_conf, r.elapsed_ms)
 6. **训练规模是教学/演示级**：检测 1600 合成 + 24 真实，底色 300，字符 16222。上生产至少需要万级真实标注。
 7. **检测训练在第 22 轮遇到一次 CUDA 瞬时错误**（`unspecified launch failure`），取中断前第 20 轮的最优权重。属显卡/驱动偶发问题，重跑即可。
 
+前端界面会把上述局限对应的告警原样显示（例如单图识别截图中 `苏E05EV8` 来自 HSV 候选的提示），不做粉饰。
+
 ---
 
 ## 文档与备份
 
 - `docs/改造说明.md` — 整合过程、算法调整、**两次失败的尝试**（颜色掩码精修、真实场景图当背景）、六个真实缺陷的定位与修复、完整验证数据。想了解"为什么是这样"看这份。
+- `docs/screenshots/` — 本文档中的四张实际运行截图（首页 / 单图识别 / 批量识别 / 系统状态），由 Playwright 驱动本机 Chrome 实跑页面截取。
 - `backups/` — 三个完整备份，按需还原：
 
 | 备份 | 内容 | 大小 |
