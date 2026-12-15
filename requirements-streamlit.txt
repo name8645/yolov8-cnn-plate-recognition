@@ -13,3 +13,10 @@ streamlit>=1.45
 
 # 批量识别页的结果表与 CSV 导出（Streamlit 自身也依赖 pandas，此处显式锁定）
 pandas>=1.5
+
+# 大模型解读页：HTTP 调用只用标准库 urllib，无需新增依赖。
+# 可选后端配置（不配也能跑，自动落到规则兜底）：
+#   云端 API：设置环境变量 DEEPSEEK_API_KEY（或 OPENAI_API_KEY），
+#             以及 LLM_BASE_URL / LLM_MODEL（默认 https://api.deepseek.com/v1 + deepseek-chat）
+#   本地 Ollama：安装 Ollama 并 ollama pull qwen2.5:3b，
+#             可用 OLLAMA_HOST / OLLAMA_MODEL 覆盖默认值
