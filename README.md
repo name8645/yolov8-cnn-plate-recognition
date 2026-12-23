@@ -273,64 +273,82 @@ python export_onnx.py
 
 ## 目录结构
 
+以下为仓库实际跟踪的文件结构（与 GitHub 仓库一致）：
+
 ```
 车牌识别CarPlateRecognizition-streamlit/
-├── run_app.py              ★ Web 前端启动入口（PyCharm 终端直接跑）
-├── run_api.py              ★ FastAPI 服务启动入口（PyCharm 终端直接跑）
-├── export_onnx.py          ★ ONNX 导出与一致性校验
-├── api/                    ★ FastAPI 服务包（不改动 platesys）
-│   ├── app.py              路由与生命周期
-│   ├── deps.py             路径修正与管线依赖
-│   └── schemas.py          请求/响应模型
-├── exports/onnx/           ★ 导出的三个 ONNX 模型与校验报告
-├── requirements-api.txt    ★ FastAPI + ONNX 依赖
-├── app/                    ★ Web 前端应用包
-│   ├── service.py          推理封装：管线缓存 / 上传解码 / 结果摊平 / 导出
-│   ├── viz.py              可视化：中文车牌号标注框、牌面、字符条、底色概率
-│   ├── sidebar.py          多页共享的侧边栏（推理参数 + 管线状态）
-│   ├── main.py             首页：概览、环境快照、启动方式、已知局限
-│   └── pages/
-│       ├── 1_单图识别.py    上传 / 内置示例 / 本地路径，完整可视化
-│       ├── 2_批量识别.py    多张或整目录，汇总表 + CSV/JSON 导出
-│       └── 3_系统状态.py    依赖、数据、权重自检 + 冒烟测试 + 配置
+├── .gitignore
+├── .streamlit/config.toml      ★ 前端端口与主题
+├── LICENSE
+├── README.md
+├── run_app.py                  ★ Web 前端启动入口（PyCharm 终端直接跑）
+├── run_api.py                  ★ FastAPI 服务启动入口（PyCharm 终端直接跑）
+├── export_onnx.py              ★ ONNX 导出与一致性校验
+├── run.bat / run.sh            一键脚本（内部调用 cli.py）
+├── cli.py                      唯一命令行入口（薄包装，实现在 platesys/cli.py）
+├── requirements.txt            核心依赖
 ├── requirements-streamlit.txt  ★ 前端依赖（引用 requirements.txt）
-├── .streamlit/config.toml      ★ 端口与主题
-├── docs/screenshots/           ★ 本文档使用的实际运行截图
-├── docs/量化评测报告.md         ★ 量化评测结果与简历表述
-├── docs/eval_data/             ★ 评测原始 JSON
-├── cli.py                 唯一命令行入口（薄包装，实现在 platesys/cli.py）
-├── platesys/              唯一核心包，全部逻辑在这里
-│   ├── config.py          唯一配置源：路径、超参、底色语义、阈值
-│   ├── models.py          PlateColorNet（底色 CNN）、ModernCharNet（字符 CNN）
-│   ├── detect.py          车牌检测：YOLO 提案 ∪ HSV 颜色掩码兜底
-│   ├── color.py           底色分类推理（蓝 / 绿 / 黄）
-│   ├── segment.py         透视矫正 + 投影切分字符
-│   ├── recognize.py       字符识别 + 省份位置先验
-│   ├── pipeline.py        端到端流程 + 候选重排序
-│   ├── io_utils.py        中文路径安全的读写
-│   ├── train_detect.py    YOLO 检测训练（合成数据集）
-│   ├── train_color.py     底色 CNN 训练
-│   ├── train_char.py      字符 CNN 训练
-│   └── evaluate.py        统一评估（底色 / 检测 / 端到端 / 位数）
+├── requirements-api.txt        ★ FastAPI + ONNX 依赖
+├── api/                        ★ FastAPI 服务包（不改动 platesys）
+│   ├── __init__.py
+│   ├── app.py                  路由与生命周期
+│   ├── deps.py                 路径修正与管线依赖
+│   └── schemas.py              请求/响应模型
+├── app/                        ★ Web 前端应用包
+│   ├── __init__.py
+│   ├── llm.py                  大模型解读模块
+│   ├── service.py              推理封装：管线缓存 / 上传解码 / 结果摊平 / 导出
+│   ├── viz.py                  可视化：中文车牌号标注框、牌面、字符条、底色概率
+│   ├── sidebar.py              多页共享的侧边栏（推理参数 + 管线状态）
+│   ├── main.py                 首页：概览、环境快照、启动方式、已知局限
+│   └── pages/
+│       ├── 1_单图识别.py        上传 / 内置示例 / 本地路径，完整可视化
+│       ├── 2_批量识别.py        多张或整目录，汇总表 + CSV/JSON 导出
+│       ├── 3_系统状态.py        依赖、数据、权重自检 + 冒烟测试 + 配置
+│       └── 4_大模型解读.py      识别结果的大模型解读
+├── exports/onnx/
+│   └── export_report.json      ★ ONNX 导出与一致性校验报告（不入库模型见下表）
+├── docs/
+│   ├── 改造说明.md             整合与算法调整的完整记录（含失败尝试）
+│   ├── 量化评测报告.md          ★ 量化评测结果与简历表述
+│   ├── 大模型解读设计说明.md
+│   ├── 变更说明_大模型解读_20261215.md
+│   ├── eval_data/              ★ 评测原始 JSON
+│   └── screenshots/            ★ 本文档使用的实际运行截图
+├── platesys/                   唯一核心包，全部逻辑在这里
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── config.py               唯一配置源：路径、超参、底色语义、阈值
+│   ├── models.py               PlateColorNet（底色 CNN）、ModernCharNet（字符 CNN）
+│   ├── detect.py               车牌检测：YOLO 提案 ∪ HSV 颜色掩码兜底
+│   ├── color.py                底色分类推理（蓝 / 绿 / 黄）
+│   ├── segment.py              透视矫正 + 投影切分字符
+│   ├── recognize.py            字符识别 + 省份位置先验
+│   ├── pipeline.py             端到端流程 + 候选重排序
+│   ├── io_utils.py             中文路径安全的读写
+│   ├── train_detect.py         YOLO 检测训练（合成数据集）
+│   ├── train_color.py          底色 CNN 训练
+│   ├── train_char.py           字符 CNN 训练
+│   └── evaluate.py             统一评估（底色 / 检测 / 端到端 / 位数）
 ├── data/
-│   ├── character/         16222 张 20×20 单字符图，65 类（10 数字 + 24 字母 + 31 省份）
-│   ├── plates_color/      300 张整牌裁剪图（蓝 135 / 绿 105 / 黄 60），240×80
-│   ├── scenes/            31 张真实整车场景图（CCPD 的 blur / challenge 子集）
-│   ├── plates_ext/        13 张外部来源整牌图（蓝 / 绿 / 黄分目录）
-│   ├── demo/              Car.jpg，真值 苏E05EV8
-│   └── manifests/         数据来源清单，其中 plates_manifest.json 含 6 张真实图的精确框
-├── weights/
-│   ├── plate_det.pt       YOLOv8n 车牌检测器
-│   ├── color_net.pth      底色 CNN
-│   ├── char_net.pth       字符 CNN
-│   └── yolov8n.pt         YOLO 预训练骨干（离线可用）
-├── runs/                  训练日志、评估报告、调试图（可重建）
-├── backups/               整合前 / 整合后 / 最终版三份完整备份
-├── docs/改造说明.md        整合与算法调整的完整记录（含失败尝试）
-├── legacy/                整合前的三套旧实现，仅作对照
-├── run.bat / run.sh       一键脚本（内部调用 cli.py）
-└── requirements.txt
+│   ├── character/              16222 张 20×20 单字符图，65 类（10 数字 + 24 字母 + 31 省份）
+│   ├── plates_color/           300 张整牌裁剪图（蓝 135 / 绿 105 / 黄 60），240×80
+│   ├── scenes/                 31 张真实整车场景图（CCPD 的 blur / challenge 子集）
+│   ├── plates_ext/             13 张外部来源整牌图（蓝 / 绿 / 黄分目录）
+│   ├── demo/                   Car.jpg，真值 苏E05EV8
+│   └── manifests/              数据来源清单，其中 plates_manifest.json 含 6 张真实图的精确框
+├── legacy/                     整合前的旧实现，仅作对照
+└── pic/                        原始工程自带的示例图片
 ```
+
+**本地运行产物（`.gitignore` 排除，不在仓库中）**：
+
+| 路径 | 说明 | 重建方式 |
+|---|---|---|
+| `weights/` | `plate_det.pt`、`color_net.pth`、`char_net.pth`、`yolov8n.pt` | `python cli.py train --all` |
+| `exports/onnx/*.onnx` | `plate_color_net.onnx`、`modern_char_net.onnx`、`yolov8n_plate.onnx` | `python export_onnx.py` |
+| `runs/` | 训练日志、评估报告、调试图 | `cli.py train` / `cli.py eval` |
+| `backups/` | 本机完整备份 zip | 按需还原 |
 
 **路径只有一处定义**：`platesys/config.py`。其余模块一律 `from .config import XXX`，换机器或换数据盘用环境变量覆盖即可：
 
@@ -502,14 +520,15 @@ python export_onnx.py
 
 - `docs/改造说明.md` — 整合过程、算法调整、**两次失败的尝试**（颜色掩码精修、真实场景图当背景）、六个真实缺陷的定位与修复、完整验证数据。想了解"为什么是这样"看这份。
 - `docs/量化评测报告.md` — 整牌识别准确率（含蓝/绿/黄分项）、单图端到端耗时、两处改动前后对比、缺失项说明与简历成果表述；原始数据在 `docs/eval_data/`。
-- `docs/screenshots/` — 本文档中的四张实际运行截图（首页 / 单图识别 / 批量识别 / 系统状态），由 Playwright 驱动本机 Chrome 实跑页面截取。
-- `backups/` — 三个完整备份，按需还原：
+- `docs/screenshots/` — 本文档中的五张实际运行截图（首页 / 单图识别 / 批量识别 / 系统状态 / 大模型解读效果），由 Playwright 驱动本机 Chrome 实跑页面截取。
+- `backups/` — 本机四个完整备份（不入库），按需还原：
 
 | 备份 | 内容 | 大小 |
 |---|---|---|
 | `v0_original_20261211_0957.zip` | 改造前的原始仓库 | 34.6 MB |
 | `v1_integrated_20261211_1017.zip` | 目录整合完成、算法未动 | 49.1 MB |
 | `v2_final_20261211_1638.zip` | 最终版，含三个新权重（排除 `runs/` 中间权重） | 46.1 MB |
+| `v3_大模型解读_20261215.zip` | 加入大模型解读页后的完整备份 | 58.6 MB |
 
 - `legacy/` — 三套旧实现，数据路径已改指 `data/`，仍可运行做对照。
 
