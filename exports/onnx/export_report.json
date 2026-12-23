@@ -1,0 +1,42 @@
+{
+  "opset": 17,
+  "device": "cuda",
+  "models": {
+    "plate_color_net": {
+      "file": "plate_color_net.onnx",
+      "size_mb": 3.04,
+      "opset": 17,
+      "input": [
+        "color_input:['batch', 3, 80, 240]"
+      ],
+      "output": [
+        "color_logits:['batch', 3]"
+      ],
+      "max_abs_diff_vs_pytorch": 4.126e-05
+    },
+    "modern_char_net": {
+      "file": "modern_char_net.onnx",
+      "size_mb": 0.41,
+      "opset": 17,
+      "input": [
+        "char_input:['batch', 1, 20, 20]"
+      ],
+      "output": [
+        "char_logits:['batch', 65]"
+      ],
+      "max_abs_diff_vs_pytorch": 0.00143051
+    },
+    "yolov8n_plate": {
+      "file": "yolov8n_plate.onnx",
+      "size_mb": 12.77,
+      "opset": 17,
+      "input": [
+        "images:[1, 3, 640, 640]"
+      ],
+      "output": [
+        "output0:[1, 5, 8400]"
+      ],
+      "ort_smoke": "ok"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "env": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26100-SP0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "cuda": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "opencv": "5.0.0",
+    "numpy": "2.4.6",
+    "ultralytics": "8.4.184",
+    "streamlit": "1.68.0"
+  },
+  "first_call": {
+    "model_load_sec": 0.626,
+    "first_call_total_sec": 1.044,
+    "first_call_infer_ms": 1032.59
+  },
+  "plate_no_exact_match": {
+    "n": 5,
+    "ok": 5,
+    "accuracy": 1.0,
+    "per_class": {
+      "blue": {
+        "n": 3,
+        "ok": 3,
+        "accuracy": 1.0
+      },
+      "green": {
+        "n": 2,
+        "ok": 2,
+        "accuracy": 1.0
+      }
+    },
+    "rows": [
+      {
+        "file": "Car.jpg",
+        "gt": "苏E05EV8",
+        "pred": "苏E05EV8",
+        "color": "blue",
+        "ok": true,
+        "kind": "real_photo",
+        "ms": 38.4
+      },
+      {
+        "file": "sample_02_晋BBCRB5.jpg",
+        "gt": "晋BBCRB5",
+        "pred": "晋BBCRB5",
+        "color": "blue",
+        "ok": true,
+        "kind": "plate_crop",
+        "ms": 131.7
+      },
+      {
+        "file": "sample_04_鄂EBQGQQT.jpg",
+        "gt": "鄂EBQGQQT",
+        "pred": "鄂EBQGQQT",
+        "color": "green",
+        "ok": true,
+        "kind": "plate_crop",
+        "ms": 121.1
+      },
+      {
+        "file": "sample_02_晋BBCRB5.png",
+        "gt": "晋BBCRB5",
+        "pred": "晋BBCRB5",
+        "color": "blue",
+        "ok": true,
+        "kind": "plate_crop",
+        "ms": 24.5
+      },
+      {
+        "file": "sample_04_鄂EBQGQQT.png",
+        "gt": "鄂EBQGQQT",
+        "pred": "鄂EBQGQQT",
+        "color": "green",
+        "ok": true,
+        "kind": "plate_crop",
+        "ms": 21.0
+      }
+    ],
+    "skipped_nonstandard": [
+      "sample_00_吉B2UCG挂.jpg",
+      "sample_01_晋BBAHUD.jpg",
+      "sample_00_吉B2UCG挂.png",
+      "sample_01_晋BBAHUD.png"
+    ],
+    "source": "data/demo/Car.jpg(苏E05EV8) + data/scenes 与 data/plates_ext 中文件名带车牌号的样本图，排除两行排版非标准样本"
+  },
+  "plate300": {
+    "color_accuracy": {
+      "n": 300,
+      "ok": 296,
+      "accuracy": 0.9867,
+      "per_class": {
+        "blue": {
+          "n": 135,
+          "ok": 131,
+          "accuracy": 0.9704
+        },
+        "green": {
+          "n": 105,
+          "ok": 105,
+          "accuracy": 1.0
+        },
+        "yellow": {
+          "n": 60,
+          "ok": 60,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "length_ok": {
+      "n": 300,
+      "ok": 295,
+      "accuracy": 0.9833,
+      "per_class": {
+        "blue": {
+          "n": 135,
+          "ok": 133,
+          "accuracy": 0.9852
+        },
+        "green": {
+          "n": 105,
+          "ok": 105,
+          "accuracy": 1.0
+        },
+        "yellow": {
+          "n": 60,
+          "ok": 57,
+          "accuracy": 0.95
+        }
+      }
+    },
+    "latency": {
+      "n": 300,
+      "mean_ms": 23.92,
+      "median_ms": 22.57,
+      "p95_ms": 32.09,
+      "min_ms": 17.85,
+      "max_ms": 45.11,
+      "std_ms": 4.29
+    },
+    "note": "300 张整牌裁剪图仅带底色标签，无车牌号 GT；底色与位数可量化，字符完全匹配不可量化"
+  },
+  "scenes": {
+    "latency": {
+      "n": 30,
+      "mean_ms": 46.5,
+      "median_ms": 43.47,
+      "p95_ms": 95.89,
+      "min_ms": 21.46,
+      "max_ms": 114.37,
+      "std_ms": 20.41
+    },
+    "note": "720x1160 整车场景图，含 YOLO+HSV 检测"
+  },
+  "underexposure": {
+    "n": 44,
+    "clean": {
+      "n": 44,
+      "ok": 44,
+      "accuracy": 1.0,
+      "per_class": {
+        "blue": {
+          "n": 20,
+          "ok": 20,
+          "accuracy": 1.0
+        },
+        "green": {
+          "n": 15,
+          "ok": 15,
+          "accuracy": 1.0
+        },
+        "yellow": {
+          "n": 9,
+          "ok": 9,
+          "accuracy": 1.0
+        }
+      },
+      "misjudge_rate": 0.0,
+      "mean_conf": 0.9488
+    },
+    "x045": {
+      "n": 44,
+      "ok": 44,
+      "accuracy": 1.0,
+      "per_class": {
+        "blue": {
+          "n": 20,
+          "ok": 20,
+          "accuracy": 1.0
+        },
+        "green": {
+          "n": 15,
+          "ok": 15,
+          "accuracy": 1.0
+        },
+        "yellow": {
+          "n": 9,
+          "ok": 9,
+          "accuracy": 1.0
+        }
+      },
+      "misjudge_rate": 0.0,
+      "mean_conf": 0.9487
+    },
+    "method": "对 44 张 test 集整牌裁剪图做全局亮度 x0.45，直接送入 PlateColorNet（与 README 压力测试同口径）"
+  }
+}

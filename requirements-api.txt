@@ -1,0 +1,19 @@
+# FastAPI 服务 + ONNX 导出的附加依赖
+# 基础依赖（torch / opencv / ultralytics ...）在 requirements.txt 里，这里直接引用。
+#
+#   pip install -r requirements-api.txt
+#
+# 已有环境只缺服务与导出组件时：
+#   pip install fastapi uvicorn python-multipart onnx onnxruntime onnxscript
+
+-r requirements.txt
+
+# FastAPI 服务
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+
+# ONNX 导出与推理校验（onnxscript 为 ultralytics 新版本导出 ONNX 所需）
+onnx>=1.16
+onnxruntime>=1.18
+onnxscript>=0.1

@@ -22,6 +22,8 @@
 
 - [快速开始](#快速开始)
 - [Web 前端](#web-前端)
+- [FastAPI 接口](#fastapi-接口)
+- [ONNX 导出](#onnx-导出)
 - [目录结构](#目录结构)
 - [算法流程](#算法流程)
 - [模型与训练](#模型与训练)
@@ -212,11 +214,76 @@ print(r.plate_no, r.color, r.color_conf, r.elapsed_ms)
 
 ---
 
+## FastAPI 接口
+
+把 `platesys` 暴露为 HTTP 服务，**不修改 `platesys` 任何源码**。
+
+启动（PyCharm 终端，项目根目录）：
+
+```bash
+pip install -r requirements-api.txt
+python run_api.py                      # http://127.0.0.1:8000/docs
+python run_api.py --port 8080          # 换端口
+python run_api.py --host 0.0.0.0       # 允许局域网访问
+python run_api.py --reload             # 开发模式
+```
+
+等价写法：`uvicorn api.app:app --host 127.0.0.1 --port 8000`。服务启动时加载一次模型并复用，接口返回 `plate_no`、`color`、`color_conf`、`color_probs`、`chars`（逐字置信度）、`box`、`quality`、`elapsed_ms`、`warnings` 等字段。
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| `GET` | `/health` | 设备、YOLO / 底色 CNN / 字符 CNN 就绪状态 |
+| `GET` | `/info` | 当前生效配置 |
+| `POST` | `/recognize` | 上传单张图片，multipart 字段名 `file` |
+| `POST` | `/recognize/batch` | 上传多张图片，multipart 字段名 `files` |
+| `POST` | `/recognize/base64` | JSON `{"image_b64": "...", "filename": "car.jpg"}` |
+| `POST` | `/recognize/path` | JSON `{"path": "data/demo/Car.jpg"}`，仅限项目 `data/` 目录内 |
+
+调用示例：
+
+```bash
+curl -X POST http://127.0.0.1:8000/recognize \
+  -F "file=@data/demo/Car.jpg"
+```
+
+实测结果（`data/demo/Car.jpg`）：`plate_no = "苏E05EV8"`、`color = "blue"`、`color_conf = 0.8678`、`chars` 7 项；`/recognize/path` 传入 `../` 越权路径返回 HTTP 403。交互式 OpenAPI 文档见 `/docs`。
+
+---
+
+## ONNX 导出
+
+导出三个深度学习子模型到 `exports/onnx/`：
+
+```bash
+pip install -r requirements-api.txt
+python export_onnx.py
+```
+
+| 文件 | 输入 | 输出 | 说明 |
+|---|---|---|---|
+| `plate_color_net.onnx` | `color_input` `(B,3,80,240)` | `color_logits` `(B,3)` | 底色 CNN，动态 batch |
+| `modern_char_net.onnx` | `char_input` `(B,1,20,20)` | `char_logits` `(B,65)` | 字符 CNN，动态 batch |
+| `yolov8n_plate.onnx` | `images` `(1,3,640,640)` | `output0` `(1,5,8400)` | YOLOv8n 检测器，opset 17 |
+
+导出脚本会用 `onnx.checker` 校验图结构，并用 `onnxruntime` 实际跑一遍，与 PyTorch 输出对比最大绝对误差，结果写入 `exports/onnx/export_report.json`。实测两个 CNN 的误差为 `4.13e-05` / `1.43e-03`（GPU PyTorch vs CPU ONNX Runtime 数值差），YOLO ONNX 推理正常。
+
+**边界说明**：整条流水线里的 HSV 提案、透视矫正、投影字符切分与候选重排序是 OpenCV/Numpy 后处理，无法合成单个 ONNX 图；导出的是三个可替换的深度学习子模型。ultralytics 导出时会先写纯 ASCII 临时目录再复制回 `exports/onnx/`，避开中文路径下 `cv2.imread` 静默失败的问题；脚本同时清理 ultralytics 顺带落在 `weights/` 的临时 `.onnx`。
+
+---
+
 ## 目录结构
 
 ```
 车牌识别CarPlateRecognizition-streamlit/
 ├── run_app.py              ★ Web 前端启动入口（PyCharm 终端直接跑）
+├── run_api.py              ★ FastAPI 服务启动入口（PyCharm 终端直接跑）
+├── export_onnx.py          ★ ONNX 导出与一致性校验
+├── api/                    ★ FastAPI 服务包（不改动 platesys）
+│   ├── app.py              路由与生命周期
+│   ├── deps.py             路径修正与管线依赖
+│   └── schemas.py          请求/响应模型
+├── exports/onnx/           ★ 导出的三个 ONNX 模型与校验报告
+├── requirements-api.txt    ★ FastAPI + ONNX 依赖
 ├── app/                    ★ Web 前端应用包
 │   ├── service.py          推理封装：管线缓存 / 上传解码 / 结果摊平 / 导出
 │   ├── viz.py              可视化：中文车牌号标注框、牌面、字符条、底色概率
@@ -229,6 +296,8 @@ print(r.plate_no, r.color, r.color_conf, r.elapsed_ms)
 ├── requirements-streamlit.txt  ★ 前端依赖（引用 requirements.txt）
 ├── .streamlit/config.toml      ★ 端口与主题
 ├── docs/screenshots/           ★ 本文档使用的实际运行截图
+├── docs/量化评测报告.md         ★ 量化评测结果与简历表述
+├── docs/eval_data/             ★ 评测原始 JSON
 ├── cli.py                 唯一命令行入口（薄包装，实现在 platesys/cli.py）
 ├── platesys/              唯一核心包，全部逻辑在这里
 │   ├── config.py          唯一配置源：路径、超参、底色语义、阈值
@@ -432,6 +501,7 @@ print(r.plate_no, r.color, r.color_conf, r.elapsed_ms)
 ## 文档与备份
 
 - `docs/改造说明.md` — 整合过程、算法调整、**两次失败的尝试**（颜色掩码精修、真实场景图当背景）、六个真实缺陷的定位与修复、完整验证数据。想了解"为什么是这样"看这份。
+- `docs/量化评测报告.md` — 整牌识别准确率（含蓝/绿/黄分项）、单图端到端耗时、两处改动前后对比、缺失项说明与简历成果表述；原始数据在 `docs/eval_data/`。
 - `docs/screenshots/` — 本文档中的四张实际运行截图（首页 / 单图识别 / 批量识别 / 系统状态），由 Playwright 驱动本机 Chrome 实跑页面截取。
 - `backups/` — 三个完整备份，按需还原：
 
